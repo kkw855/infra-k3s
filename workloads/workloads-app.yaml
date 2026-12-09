@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: workloads
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kkw855/infra-k3s.git
+    targetRevision: main
+    path: workloads
+    directory:
+      recurse: true
+      include: "**/*-app.yaml"   # 프로젝트 폴더의 Application 파일만 (Deployment 등은 각 자식 앱이 배포)
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: false     # 이전이 끝날 때까지 꺼 둠: 파일을 옮기다 자식 앱이 지워지는 사고 방지
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

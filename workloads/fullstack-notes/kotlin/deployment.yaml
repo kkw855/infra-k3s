@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kotlin-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kotlin-api
+  template:
+    metadata:
+      labels:
+        app: kotlin-api
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: kotlin-api
+          # 💡 CI/CD 파이프라인(sed 명령어)이 원활하게 추적할 수 있도록 초기 주소를 세팅했습니다.
+          image: ghcr.io/kkw855/custom-kotlin-api:latest
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: notes-app-secrets   # SealedSecret이 복원해낸 K8s Secret 이름
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: notes-app-secrets
+                  key: DB_PASS
+          # 💡 Spring Boot 서버 포트
+          ports:
+            - containerPort: 5003
+          # Flyway가 앱 시작 시 자동으로 마이그레이션을 실행하므로 별도 migration Job이 필요 없음
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 5003
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 5003
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kotlin-api-service
+spec:
+  selector:
+    app: kotlin-api
+  type: ClusterIP
+  ports:
+    - port: 5003
+      targetPort: 5003
