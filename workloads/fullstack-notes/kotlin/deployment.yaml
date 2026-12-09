@@ -17,7 +17,7 @@ spec:
       containers:
         - name: kotlin-api
           # 💡 CI/CD 파이프라인(sed 명령어)이 원활하게 추적할 수 있도록 초기 주소를 세팅했습니다.
-          image: ghcr.io/kkw855/custom-kotlin-api:latest
+          image: ghcr.io/kkw855/custom-kotlin-api:1b0c61d8ec908210d5f7d18a77b71f978aecc8d8
           env:
             - name: DB_USER
               valueFrom:

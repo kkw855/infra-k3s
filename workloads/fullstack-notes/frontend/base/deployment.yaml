@@ -17,7 +17,7 @@ spec:
       containers:
         - name: notes-frontend
           # 💡 CI/CD 파이프라인(sed 명령어)이 원활하게 추적할 수 있도록 초기 주소를 세팅했습니다.
-          image: ghcr.io/kkw855/notes-frontend:8d0adcae03a73d826a0343f794f4ac034f4a93bf
+          image: ghcr.io/kkw855/notes-frontend:c97ffd68959ce97b381d01172b73b345d4df6181
           # 💡 Http4s 내장 에어버 서버 포트인 5002로 변경되었습니다.
           ports:
             - containerPort: 3000
