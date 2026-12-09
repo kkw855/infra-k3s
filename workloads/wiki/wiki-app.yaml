@@ -11,7 +11,7 @@ spec:
   source:
     repoURL: https://github.com/kkw855/infra-k3s.git
     targetRevision: main
-    path: workloads/wiki
+    path: workloads/wiki/manifests
   syncPolicy:
     automated:
       prune: true
