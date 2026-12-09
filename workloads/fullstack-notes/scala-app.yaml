@@ -14,7 +14,7 @@ spec:
     path: workloads/fullstack-notes/scala
   syncPolicy:
     automated:
-      selfHeal: true
       prune: true
+      selfHeal: true
     syncOptions:
       - CreateNamespace=true
