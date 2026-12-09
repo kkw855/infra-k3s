@@ -1,17 +1,17 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: fullstack-notes-lab-kotlin
+  name: fullstack-notes-lab-scala
   namespace: argocd
 spec:
   destination:
     server: https://kubernetes.default.svc
-    namespace: notes-kotlin # 배포될 쿠버네티스 네임스페이스
+    namespace: notes-scala # 배포될 쿠버네티스 네임스페이스
   project: default
   source:
     repoURL: https://github.com/kkw855/infra-k3s.git
-    targetRevision: HEAD
-    path: workloads/fullstack-notes/kotlin
+    targetRevision: main
+    path: workloads/fullstack-notes/scala
   syncPolicy:
     automated:
       selfHeal: true
