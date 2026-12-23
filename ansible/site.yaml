@@ -107,6 +107,8 @@
               end-soul.com:53 {
                   forward . 10.10.60.1
               }
+            placeholder.override: |
+              # 기본 서버 블록에 옵션을 추가하는 자리. 이 파일이 없으면 CoreDNS가 설정을 다시 읽을 때마다 import 경고를 남긴다.
       register: coredns_cm
 
     - name: Restart CoreDNS Deployment to apply configuration

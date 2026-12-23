@@ -27,7 +27,7 @@ spec:
     size: 10Gi
     storageClass: "local-path"
 
-  # 가벼운 CRUD용 컨테이너 리소스 제한
+  # PostgreSQL 인스턴스 하나당 적용되는 리소스 설정(가벼운 CRUD용 컨테이너 리소스 제한)
   resources:
     requests:
       memory: "512Mi"
